@@ -1,0 +1,385 @@
+/* Palette : vert sapin, blanc neige, or (action et sélection), canneberge (décors) */
+:root {
+  --pine: #10302b;
+  --pine-light: #1d5a45;
+  --pine-dark: #0b221e;
+  --snow: #f4efe6;
+  --snow-muted: #cfc9bd;
+  --cranberry: #c0264a;
+  --gold: #d8b45a;
+  --gold-light: #e8c978;
+  --error: #ffb3c1;
+  --line: rgba(244, 239, 230, 0.28);
+  --row: rgba(244, 239, 230, 0.07);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* L'attribut hidden doit toujours l'emporter sur les display définis plus bas */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background: radial-gradient(ellipse at 50% 0%, var(--pine-light) 0%, var(--pine) 55%, var(--pine-dark) 100%);
+  color: var(--snow);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* margin: auto centre le contenu sans le couper quand la liste dépasse l'écran */
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 64px 20px 44px;
+}
+
+.screen {
+  animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+h1,
+h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 11vw, 3.4rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+}
+
+/* Le titre reçoit le focus programmatique à chaque changement d'écran */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.lead {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--snow-muted);
+}
+
+.recap {
+  margin: 20px 0 0;
+  font-size: 1rem;
+  color: var(--snow-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Décors de Noël                                                      */
+/* ------------------------------------------------------------------ */
+
+/* Définitions SVG réutilisées : aucune place dans la mise en page */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.tree {
+  display: block;
+  width: min(52vw, 200px);
+  height: auto;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 0 12px rgba(216, 180, 90, 0.35));
+}
+
+/* Neige : deux couches de flocons qui tombent à des vitesses différentes.
+   Chaque couche se déplace d'exactement la hauteur de sa tuile, la boucle est donc continue. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow::before,
+.snow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -320px;
+  bottom: 0;
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+.snow::before {
+  background-size: 200px 200px;
+  background-image:
+    radial-gradient(circle 3px at 20px 30px, #fff 40%, transparent 100%),
+    radial-gradient(circle 2px at 120px 80px, rgba(255, 255, 255, 0.85) 40%, transparent 100%),
+    radial-gradient(circle 3px at 70px 150px, #fff 40%, transparent 100%),
+    radial-gradient(circle 2px at 170px 20px, rgba(255, 255, 255, 0.8) 40%, transparent 100%),
+    radial-gradient(circle 2.5px at 160px 170px, #fff 40%, transparent 100%);
+  animation: fall-near 11s linear infinite;
+}
+
+.snow::after {
+  background-size: 320px 320px;
+  background-image:
+    radial-gradient(circle 2px at 40px 60px, rgba(255, 255, 255, 0.7) 40%, transparent 100%),
+    radial-gradient(circle 1.5px at 150px 220px, rgba(255, 255, 255, 0.6) 40%, transparent 100%),
+    radial-gradient(circle 2px at 260px 120px, rgba(255, 255, 255, 0.7) 40%, transparent 100%),
+    radial-gradient(circle 1.5px at 90px 290px, rgba(255, 255, 255, 0.6) 40%, transparent 100%),
+    radial-gradient(circle 2px at 290px 260px, rgba(255, 255, 255, 0.7) 40%, transparent 100%);
+  animation: fall-far 17s linear infinite;
+}
+
+@keyframes fall-near {
+  to { transform: translateY(200px); }
+}
+
+@keyframes fall-far {
+  to { transform: translateY(320px); }
+}
+
+/* Guirlande lumineuse en haut de page : le fil est le fond, deux couches d'ampoules
+   de couleurs différentes s'allument en alternance */
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 48px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 96px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Cpath d='M0 6Q48 40 96 6' fill='none' stroke='%23587a6c' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.garland::before,
+.garland::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 96px 48px;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+/* Couche A : rouge et vert */
+.garland::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Ccircle cx='24' cy='28' r='11' fill='%23ff4d5e' opacity='.28'/%3E%3Cellipse cx='24' cy='28' rx='5' ry='7' fill='%23ff4d5e'/%3E%3Crect x='22' y='19' width='4' height='4' fill='%233a4a44'/%3E%3Ccircle cx='72' cy='28' r='11' fill='%236be39a' opacity='.28'/%3E%3Cellipse cx='72' cy='28' rx='5' ry='7' fill='%236be39a'/%3E%3Crect x='70' y='19' width='4' height='4' fill='%233a4a44'/%3E%3C/svg%3E");
+}
+
+/* Couche B : or et bleu clair, en opposition de phase avec la couche A */
+.garland::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48' viewBox='0 0 96 48'%3E%3Ccircle cx='24' cy='28' r='11' fill='%23ffd34d' opacity='.28'/%3E%3Cellipse cx='24' cy='28' rx='5' ry='7' fill='%23ffd34d'/%3E%3Crect x='22' y='19' width='4' height='4' fill='%233a4a44'/%3E%3Ccircle cx='72' cy='28' r='11' fill='%238fd3ff' opacity='.28'/%3E%3Cellipse cx='72' cy='28' rx='5' ry='7' fill='%238fd3ff'/%3E%3Crect x='70' y='19' width='4' height='4' fill='%233a4a44'/%3E%3C/svg%3E");
+  animation-direction: alternate-reverse;
+}
+
+@keyframes twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.15; }
+}
+
+/* Bordure en sucre d'orge en bas de page */
+.candy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 12px;
+  pointer-events: none;
+  background: repeating-linear-gradient(-45deg, var(--cranberry) 0 12px, var(--snow) 12px 24px);
+}
+
+/* ------------------------------------------------------------------ */
+/* Boutons                                                             */
+/* ------------------------------------------------------------------ */
+
+.btn {
+  min-height: 52px;
+  padding: 0 32px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--snow);
+  outline-offset: 3px;
+}
+
+.btn-yes {
+  background: var(--gold);
+  color: var(--pine);
+}
+
+.btn-yes:hover:not(:disabled) {
+  background: var(--gold-light);
+}
+
+.btn-yes:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-no {
+  background: transparent;
+  border-color: var(--snow);
+  color: var(--snow);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.no-slot {
+  display: inline-block;
+}
+
+/* Bouton « Non » en fuite : sorti du flux et positionné par le script */
+.btn-no.is-floating {
+  position: fixed;
+  z-index: 10;
+  margin: 0;
+  transition: left 0.25s ease, top 0.25s ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* Liste des activités                                                 */
+/* ------------------------------------------------------------------ */
+
+.activity-list {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.activity-option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+/* Le bouton radio couvre toute la ligne : zone de toucher maximale, accessible au clavier */
+.activity-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.activity-body {
+  display: block;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--row);
+}
+
+.activity-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.activity-description {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+  color: var(--snow-muted);
+}
+
+.activity-option input:checked + .activity-body {
+  border-color: var(--gold);
+  background: rgba(216, 180, 90, 0.16);
+}
+
+.activity-option input:focus-visible + .activity-body {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 16px 0 8px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mouvement réduit : neige figée, ampoules allumées en continu, pas de transition */
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .snow::before,
+  .snow::after,
+  .garland::before {
+    animation: none;
+  }
+
+  .garland::after {
+    display: none;
+  }
+
+  .btn-no.is-floating {
+    transition: none;
+  }
+}

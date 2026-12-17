@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page privée : on demande aux moteurs de recherche de ne pas l'indexer -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#10302b">
+  <title>Joyeux Noël</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Décors purement visuels (neige, guirlande lumineuse, bordure en sucre d'orge) -->
+  <div class="snow" aria-hidden="true"></div>
+  <div class="garland" aria-hidden="true"></div>
+  <div class="candy" aria-hidden="true"></div>
+
+  <!-- Définition unique du sapin, réutilisée sur l'écran d'accueil et l'écran final -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="tree-art">
+        <!-- Tronc -->
+        <rect x="88" y="222" width="24" height="26" rx="3" fill="#6b3f23"/>
+        <!-- Trois étages de branches -->
+        <polygon points="100,120 20,225 180,225" fill="#1f7a4a" stroke="#1f7a4a" stroke-width="8" stroke-linejoin="round"/>
+        <polygon points="100,70 35,160 165,160" fill="#25915a" stroke="#25915a" stroke-width="8" stroke-linejoin="round"/>
+        <polygon points="100,28 55,105 145,105" fill="#2da566" stroke="#2da566" stroke-width="8" stroke-linejoin="round"/>
+        <!-- Guirlandes de perles dorées -->
+        <path d="M66,92 Q100,110 134,92" fill="none" stroke="#f2d478" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+        <path d="M52,140 Q100,164 148,140" fill="none" stroke="#f2d478" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+        <path d="M48,192 Q100,214 152,192" fill="none" stroke="#f2d478" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+        <!-- Boules de Noël -->
+        <circle cx="88" cy="70" r="5" fill="#e0314f"/>
+        <circle cx="112" cy="88" r="5" fill="#f2c94c"/>
+        <circle cx="75" cy="96" r="5" fill="#5aa9e6"/>
+        <circle cx="80" cy="128" r="5.5" fill="#f2c94c"/>
+        <circle cx="118" cy="122" r="5.5" fill="#e0314f"/>
+        <circle cx="100" cy="146" r="5.5" fill="#5aa9e6"/>
+        <circle cx="64" cy="150" r="5.5" fill="#e0314f"/>
+        <circle cx="70" cy="185" r="6" fill="#5aa9e6"/>
+        <circle cx="125" cy="175" r="6" fill="#e0314f"/>
+        <circle cx="100" cy="210" r="6" fill="#f2c94c"/>
+        <circle cx="52" cy="215" r="6" fill="#f2c94c"/>
+        <circle cx="148" cy="208" r="6" fill="#e0314f"/>
+        <!-- Étoile du sommet -->
+        <polygon points="100,10 103.5,19.2 113.3,19.7 105.7,25.9 108.2,35.3 100,30 91.8,35.3 94.3,25.9 86.7,19.7 96.5,19.2" fill="#ffd34d"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main class="page">
+
+    <!-- Écran 1 : invitation -->
+    <section id="screen-invite" class="screen" aria-labelledby="invite-title">
+      <svg class="tree" viewBox="0 0 200 250" aria-hidden="true" focusable="false"><use href="#tree-art"/></svg>
+      <h1 id="invite-title" tabindex="-1">Joyeux Noël ma puce</h1>
+      <p class="lead">Prête à faire une activité en amoureux ?</p>
+      <div class="actions">
+        <button type="button" id="btn-yes" class="btn btn-yes">Oui <span aria-hidden="true">❤️</span></button>
+        <!-- Le conteneur garde la place du bouton quand celui-ci se met à fuir -->
+        <span id="no-slot" class="no-slot">
+          <button type="button" id="btn-no" class="btn btn-no">Non</button>
+        </span>
+      </div>
+    </section>
+
+    <!-- Écran 2 : choix de l'activité -->
+    <section id="screen-choice" class="screen" aria-labelledby="choice-title" hidden>
+      <h2 id="choice-title" tabindex="-1">Choisis ton activité</h2>
+      <form id="choice-form" novalidate>
+        <fieldset id="activity-list" class="activity-list">
+          <legend class="visually-hidden">Liste des activités</legend>
+        </fieldset>
+        <p id="form-message" class="message" role="alert"></p>
+        <button type="submit" id="btn-submit" class="btn btn-yes btn-block" disabled>Valider mon choix</button>
+      </form>
+    </section>
+
+    <!-- Écran 3 : message final -->
+    <section id="screen-done" class="screen" aria-labelledby="done-title" hidden>
+      <svg class="tree" viewBox="0 0 200 250" aria-hidden="true" focusable="false"><use href="#tree-art"/></svg>
+      <h2 id="done-title" tabindex="-1">Merci mon amour.</h2>
+      <p class="lead">Je t'aime <span aria-hidden="true">❤️</span></p>
+      <p id="done-text" class="recap"></p>
+    </section>
+
+  </main>
+
+  <!-- SDK EmailJS (version épinglée) puis script de la page -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
